@@ -28,7 +28,7 @@ jobs:
             exit 1
           fi
 
-          if ! echo "$RESPONSE" | jq -e '.response[0].id' >/dev/null; then
+       if ! echo "$RESPONSE" | jq -e '.response.groups[0].id' >/dev/null; then
             echo "Не удалось получить данные сообщества."
             exit 1
           fi
