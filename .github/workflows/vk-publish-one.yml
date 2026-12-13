@@ -56,9 +56,7 @@ jobs:
           section = item.get("section", "Кино")
 
           print(f"Готовлю публикацию: {title}")
-          request = urllib.request.Request(
-              url, headers={"User-Agent": "Mozilla/5.0"}
-          )
+          request = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
           try:
               with urllib.request.urlopen(request, timeout=40) as response:
                   html = response.read().decode("utf-8", errors="replace")
@@ -67,19 +65,11 @@ jobs:
 
           soup = BeautifulSoup(html, "html.parser")
           description = ""
-          for selector in (
-              'meta[property="og:description"]',
-              'meta[name="description"]',
-          ):
+          for selector in ('meta[property="og:description"]', 'meta[name="description"]'):
               tag = soup.select_one(selector)
               if tag and tag.get("content"):
                   description = tag["content"].strip()
                   break
-
-          if not description:
-              for tag in soup.select("script, style, noscript"):
-                  tag.decompose()
-              description = soup.get_text(" ", strip=True)
 
           description = re.sub(r"\s+", " ", description).strip()
           if len(description) > 1200:
@@ -116,7 +106,6 @@ jobs:
           item["status"] = "posted"
           item["vk_post_id"] = post_id
           item["posted_at"] = datetime.now(timezone.utc).isoformat()
-
           queue_path.write_text(
               json.dumps(queue, ensure_ascii=False, indent=2) + "\n",
               encoding="utf-8",
