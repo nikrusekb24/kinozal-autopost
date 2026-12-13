@@ -1,0 +1,141 @@
+name: Публикация фильмов и сериалов в VK
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "47 * * * *"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: vk-hourly-publisher
+  cancel-in-progress: false
+
+jobs:
+  publish-one:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Получить файлы репозитория
+        uses: actions/checkout@v5
+        with:
+          ref: main
+
+      - name: Подготовить и опубликовать одну карточку
+        env:
+          VK_GROUP_TOKEN: ${{ secrets.VK_GROUP_TOKEN }}
+        run: |
+          python -m pip install beautifulsoup4
+          python - <<'PY'
+          import json
+          import os
+          import re
+          import urllib.parse
+          import urllib.request
+          from datetime import datetime, timezone
+          from pathlib import Path
+          from bs4 import BeautifulSoup
+
+          token = os.environ.get("VK_GROUP_TOKEN", "").strip()
+          if not token:
+              raise SystemExit("Ошибка: секрет VK_GROUP_TOKEN не найден.")
+
+          queue_path = Path("data/queue.json")
+          if not queue_path.exists():
+              raise SystemExit("Файл data/queue.json не найден.")
+
+          queue = json.loads(queue_path.read_text(encoding="utf-8"))
+          item = next((x for x in queue if x.get("status") == "new"), None)
+
+          if item is None:
+              print("Новых карточек для публикации нет.")
+              raise SystemExit(0)
+
+          url = item["url"]
+          title = item.get("title", "Новая публикация").strip()
+          section = item.get("section", "Кино")
+
+          print(f"Готовлю публикацию: {title}")
+          request = urllib.request.Request(
+              url, headers={"User-Agent": "Mozilla/5.0"}
+          )
+          try:
+              with urllib.request.urlopen(request, timeout=40) as response:
+                  html = response.read().decode("utf-8", errors="replace")
+          except Exception as error:
+              raise SystemExit(f"Не удалось открыть карточку: {error}")
+
+          soup = BeautifulSoup(html, "html.parser")
+          description = ""
+          for selector in (
+              'meta[property="og:description"]',
+              'meta[name="description"]',
+          ):
+              tag = soup.select_one(selector)
+              if tag and tag.get("content"):
+                  description = tag["content"].strip()
+                  break
+
+          if not description:
+              for tag in soup.select("script, style, noscript"):
+                  tag.decompose()
+              description = soup.get_text(" ", strip=True)
+
+          description = re.sub(r"\s+", " ", description).strip()
+          if len(description) > 1200:
+              description = description[:1197].rsplit(" ", 1)[0] + "..."
+
+          message = f"🎬 {title}\n\nРаздел: {section}"
+          if description:
+              message += f"\n\n{description}"
+          message += f"\n\nПодробнее: {url}"
+
+          params = urllib.parse.urlencode({
+              "owner_id": "-244005464",
+              "from_group": "1",
+              "message": message,
+              "access_token": token,
+              "v": "5.199",
+          }).encode("utf-8")
+
+          vk_request = urllib.request.Request(
+              "https://api.vk.com/method/wall.post",
+              data=params,
+              headers={"Content-Type": "application/x-www-form-urlencoded"},
+          )
+          with urllib.request.urlopen(vk_request, timeout=40) as response:
+              result = json.loads(response.read().decode("utf-8"))
+
+          if "error" in result:
+              raise SystemExit("Ошибка VK API: " + json.dumps(result["error"], ensure_ascii=False))
+
+          post_id = result.get("response", {}).get("post_id")
+          if not post_id:
+              raise SystemExit("VK не вернул post_id. Очередь не изменена.")
+
+          item["status"] = "posted"
+          item["vk_post_id"] = post_id
+          item["posted_at"] = datetime.now(timezone.utc).isoformat()
+
+          queue_path.write_text(
+              json.dumps(queue, ensure_ascii=False, indent=2) + "\n",
+              encoding="utf-8",
+          )
+
+          print("Успешно опубликовано!")
+          print(f"Название: {title}")
+          print(f"Ссылка: https://vk.com/wall-244005464_{post_id}")
+          print("Карточка отмечена как опубликованная.")
+          PY
+
+      - name: Сохранить обновлённую очередь
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/queue.json
+          if git diff --cached --quiet; then
+            echo "Очередь не менялась."
+          else
+            git commit -m "Опубликовать одну карточку кино в VK"
+            git push
+          fi
