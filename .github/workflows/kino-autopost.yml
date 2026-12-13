@@ -1,77 +1,50 @@
-name: Проверка карточек фильмов
+name: Проверка данных карточки фильма
 
 on:
   workflow_dispatch:
 
 jobs:
-  check-source:
+  inspect-card:
     runs-on: ubuntu-latest
     steps:
-      - name: Найти карточки фильмов и сериалов
+      - name: Получить данные одной карточки
         run: |
+          python -m pip install beautifulsoup4
           python - <<'PY'
           import re
           import urllib.request
-          from html.parser import HTMLParser
-          from urllib.parse import urljoin, urlparse
+          from bs4 import BeautifulSoup
+          from html import unescape
 
-          BASE = "https://kino-kach.ru/"
-          PAGES = [
-              "https://kino-kach.ru/load/filmy/1",
-              "https://kino-kach.ru/load/serialy/37",
-              "https://kino-kach.ru/load/62",
-              "https://kino-kach.ru/load/137",
-          ]
+          url = "https://kino-kach.ru/load/filmy/melodrama/zima_v_vanderlejns_winter_wonderlanes/46-1-0-14487"
+          request = urllib.request.Request(
+              url, headers={"User-Agent": "Mozilla/5.0"}
+          )
+          with urllib.request.urlopen(request, timeout=30) as response:
+              html = response.read().decode("utf-8", errors="replace")
 
-          class Parser(HTMLParser):
-              def __init__(self):
-                  super().__init__()
-                  self.items = []
-                  self.href = None
-                  self.text = []
+          soup = BeautifulSoup(html, "html.parser")
+          title = soup.find("h1")
+          print("Название:", title.get_text(" ", strip=True) if title else "не найдено")
 
-              def handle_starttag(self, tag, attrs):
-                  if tag == "a":
-                      self.href = dict(attrs).get("href")
-                      self.text = []
+          for key in ("og:image", "twitter:image"):
+              tag = soup.find("meta", attrs={"property": key}) or soup.find("meta", attrs={"name": key})
+              if tag and tag.get("content"):
+                  print("Изображение-кандидат:", tag["content"])
+                  break
 
-              def handle_data(self, data):
-                  if self.href:
-                      value = data.strip()
-                      if value:
-                          self.text.append(value)
+          text = soup.get_text("\n", strip=True)
+          text = unescape(text)
 
-              def handle_endtag(self, tag):
-                  if tag == "a" and self.href:
-                      title = " ".join(self.text)
-                      link = urljoin(BASE, self.href)
-                      path = urlparse(link).path
-                      # Карточки контента имеют числовой ID в конце адреса.
-                      if (urlparse(link).netloc == "kino-kach.ru"
-                          and re.search(r"/\d+-\d+-\d+-\d+/?$", path)
-                          and title):
-                          self.items.append((title, link))
-                      self.href = None
-                      self.text = []
+          def field(pattern, label):
+              match = re.search(pattern, text, flags=re.I)
+              print(label + ":", match.group(1).strip() if match else "не найдено")
 
-          found = {}
-          for page in PAGES:
-              try:
-                  req = urllib.request.Request(
-                      page, headers={"User-Agent": "Mozilla/5.0"}
-                  )
-                  with urllib.request.urlopen(req, timeout=30) as response:
-                      html = response.read().decode("utf-8", errors="replace")
-                  parser = Parser()
-                  parser.feed(html)
-                  for title, link in parser.items:
-                      found[link] = title
-                  print("Проверена страница:", page)
-              except Exception as error:
-                  print("Не удалось проверить", page, ":", error)
-
-          print("\nНайдено карточек:", len(found))
-          for link, title in list(found.items())[:40]:
-              print("-", title)
-              print(" ", link)
+          field(r"Год выхода:\s*(\d{4})", "Год")
+          field(r"Страна:\s*([^\n]+)", "Страна")
+          field(r"Категория:\s*([^\n]+)", "Категория")
+          field(r"Жанр:\s*([^\n]+)", "Жанр")
+          field(r"Время:\s*([^\n]+)", "Продолжительность")
+          field(r"В ролях:\s*([^\n]+)", "Актёры")
+          field(r"Режиссёр:\s*([^\n]+)", "Режиссёр")
           PY
