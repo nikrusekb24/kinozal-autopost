@@ -1,4 +1,4 @@
-name: Проверка данных карточки фильма
+name: Проверка описания и обложки фильма
 
 on:
   workflow_dispatch:
@@ -7,14 +7,14 @@ jobs:
   inspect-card:
     runs-on: ubuntu-latest
     steps:
-      - name: Получить данные одной карточки
+      - name: Извлечь сюжет и главное изображение
         run: |
           python -m pip install beautifulsoup4
           python - <<'PY'
           import re
           import urllib.request
           from bs4 import BeautifulSoup
-          from html import unescape
+          from urllib.parse import urljoin
 
           url = "https://kino-kach.ru/load/filmy/melodrama/zima_v_vanderlejns_winter_wonderlanes/46-1-0-14487"
           request = urllib.request.Request(
@@ -25,24 +25,44 @@ jobs:
 
           soup = BeautifulSoup(html, "html.parser")
           title = soup.find("h1")
-          print("Название:", title.get_text(" ", strip=True) if title else "не найдено")
+          print("НАЗВАНИЕ:")
+          print(title.get_text(" ", strip=True) if title else "Не найдено")
 
-          for key in ("og:image", "twitter:image"):
-              tag = soup.find("meta", attrs={"property": key}) or soup.find("meta", attrs={"name": key})
+          poster = None
+          for selector in [
+              ('meta', {'property': 'og:image'}),
+              ('meta', {'name': 'twitter:image'})
+          ]:
+              tag = soup.find(selector[0], attrs=selector[1])
               if tag and tag.get("content"):
-                  print("Изображение-кандидат:", tag["content"])
+                  poster = urljoin(url, tag["content"])
                   break
 
+          print("\nГЛАВНАЯ ОБЛОЖКА:")
+          print(poster or "Не найдена")
+
           text = soup.get_text("\n", strip=True)
-          text = unescape(text)
+          text = re.sub(r'\n+', '\n', text)
+
+          print("\nСЮЖЕТ ИЗ БЛОКА «О ФИЛЬМЕ»:")
+          match = re.search(
+              r'О фильме:\s*(.*?)\s*В ролях:',
+              text,
+              flags=re.I | re.S
+          )
+          if match:
+              plot = re.sub(r'\s+', ' ', match.group(1)).strip()
+              print(plot)
+          else:
+              print("Блок с описанием не найден")
 
           def field(pattern, label):
               match = re.search(pattern, text, flags=re.I)
               print(label + ":", match.group(1).strip() if match else "не найдено")
 
+          print("\nДОПОЛНИТЕЛЬНЫЕ ДАННЫЕ:")
           field(r"Год выхода:\s*(\d{4})", "Год")
           field(r"Страна:\s*([^\n]+)", "Страна")
-          field(r"Категория:\s*([^\n]+)", "Категория")
           field(r"Жанр:\s*([^\n]+)", "Жанр")
           field(r"Время:\s*([^\n]+)", "Продолжительность")
           field(r"В ролях:\s*([^\n]+)", "Актёры")
