@@ -1,5 +1,4 @@
-
-name: Проверка источника фильмов
+name: Проверка карточек фильмов
 
 on:
   workflow_dispatch:
@@ -8,63 +7,71 @@ jobs:
   check-source:
     runs-on: ubuntu-latest
     steps:
-      - name: Получить список фильмов
+      - name: Найти карточки фильмов и сериалов
         run: |
           python - <<'PY'
+          import re
           import urllib.request
           from html.parser import HTMLParser
           from urllib.parse import urljoin, urlparse
 
-          URL = "https://kino-kach.ru/"
+          BASE = "https://kino-kach.ru/"
+          PAGES = [
+              "https://kino-kach.ru/load/filmy/1",
+              "https://kino-kach.ru/load/serialy/37",
+              "https://kino-kach.ru/load/62",
+              "https://kino-kach.ru/load/137",
+          ]
 
-          request = urllib.request.Request(
-              URL,
-              headers={"User-Agent": "Mozilla/5.0"}
-          )
-
-          with urllib.request.urlopen(request, timeout=30) as response:
-              html = response.read().decode("utf-8", errors="replace")
-
-          class LinkParser(HTMLParser):
+          class Parser(HTMLParser):
               def __init__(self):
                   super().__init__()
-                  self.links = []
-                  self.current_url = None
-                  self.current_text = []
+                  self.items = []
+                  self.href = None
+                  self.text = []
 
               def handle_starttag(self, tag, attrs):
                   if tag == "a":
-                      attrs = dict(attrs)
-                      self.current_url = attrs.get("href")
-                      self.current_text = []
+                      self.href = dict(attrs).get("href")
+                      self.text = []
 
               def handle_data(self, data):
-                  if self.current_url:
-                      self.current_text.append(data.strip())
+                  if self.href:
+                      value = data.strip()
+                      if value:
+                          self.text.append(value)
 
               def handle_endtag(self, tag):
-                  if tag == "a" and self.current_url:
-                      title = " ".join(x for x in self.current_text if x)
-                      full_url = urljoin(URL, self.current_url)
-                      if urlparse(full_url).netloc == "kino-kach.ru" and title:
-                          self.links.append((title, full_url))
-                      self.current_url = None
-                      self.current_text = []
+                  if tag == "a" and self.href:
+                      title = " ".join(self.text)
+                      link = urljoin(BASE, self.href)
+                      path = urlparse(link).path
+                      # Карточки контента имеют числовой ID в конце адреса.
+                      if (urlparse(link).netloc == "kino-kach.ru"
+                          and re.search(r"/\d+-\d+-\d+-\d+/?$", path)
+                          and title):
+                          self.items.append((title, link))
+                      self.href = None
+                      self.text = []
 
-          parser = LinkParser()
-          parser.feed(html)
+          found = {}
+          for page in PAGES:
+              try:
+                  req = urllib.request.Request(
+                      page, headers={"User-Agent": "Mozilla/5.0"}
+                  )
+                  with urllib.request.urlopen(req, timeout=30) as response:
+                      html = response.read().decode("utf-8", errors="replace")
+                  parser = Parser()
+                  parser.feed(html)
+                  for title, link in parser.items:
+                      found[link] = title
+                  print("Проверена страница:", page)
+              except Exception as error:
+                  print("Не удалось проверить", page, ":", error)
 
-          unique = []
-          seen = set()
-
-          for title, link in parser.links:
-              if link not in seen:
-                  seen.add(link)
-                  unique.append((title, link))
-
-          print("Всего найдено ссылок:", len(unique))
-          print("\nПервые 30 ссылок:")
-          for title, link in unique[:30]:
+          print("\nНайдено карточек:", len(found))
+          for link, title in list(found.items())[:40]:
               print("-", title)
               print(" ", link)
           PY
