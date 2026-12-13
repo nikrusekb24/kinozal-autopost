@@ -1,0 +1,41 @@
+name: Тестовая публикация в VK
+
+on:
+  workflow_dispatch:
+
+jobs:
+  test-vk-post:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Опубликовать тестовую запись
+        env:
+          VK_GROUP_TOKEN: ${{ secrets.VK_GROUP_TOKEN }}
+        run: |
+          if [ -z "$VK_GROUP_TOKEN" ]; then
+            echo "Ошибка: секрет VK_GROUP_TOKEN не найден."
+            exit 1
+          fi
+
+          RESPONSE=$(curl -sS -G "https://api.vk.com/method/wall.post" \
+            --data-urlencode "owner_id=-244005464" \
+            --data-urlencode "from_group=1" \
+            --data-urlencode "message=ТЕСТ АВТОПОСТИНГА КИНОЗАЛ\n\nПроверяем публикацию через GitHub Actions. Эта запись временная и будет удалена после проверки." \
+            --data-urlencode "access_token=$VK_GROUP_TOKEN" \
+            --data-urlencode "v=5.199")
+
+          echo "$RESPONSE" | jq .
+
+          if echo "$RESPONSE" | jq -e '.error' >/dev/null; then
+            echo "VK API вернул ошибку при публикации."
+            exit 1
+          fi
+
+          POST_ID=$(echo "$RESPONSE" | jq -r '.response.post_id // empty')
+
+          if [ -z "$POST_ID" ]; then
+            echo "VK не вернул ID опубликованной записи."
+            exit 1
+          fi
+
+          echo "Успешно: тестовая запись опубликована."
+          echo "Ссылка: https://vk.com/wall-244005464_${POST_ID}"
