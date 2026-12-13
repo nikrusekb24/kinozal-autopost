@@ -1,70 +1,114 @@
-name: Проверка описания и обложки фильма
+name: Сбор новых фильмов и сериалов
 
 on:
   workflow_dispatch:
+  schedule:
+    - cron: "17 * * * *"
+
+permissions:
+  contents: write
 
 jobs:
-  inspect-card:
+  collect-cards:
     runs-on: ubuntu-latest
     steps:
-      - name: Извлечь сюжет и главное изображение
+      - name: Получить файлы репозитория
+        uses: actions/checkout@v4
+
+      - name: Найти новые карточки
         run: |
           python -m pip install beautifulsoup4
           python - <<'PY'
+          import json
+          import os
           import re
           import urllib.request
+          from pathlib import Path
+          from urllib.parse import urljoin, urlsplit, urlunsplit
           from bs4 import BeautifulSoup
-          from urllib.parse import urljoin
 
-          url = "https://kino-kach.ru/load/filmy/melodrama/zima_v_vanderlejns_winter_wonderlanes/46-1-0-14487"
-          request = urllib.request.Request(
-              url, headers={"User-Agent": "Mozilla/5.0"}
-          )
-          with urllib.request.urlopen(request, timeout=30) as response:
-              html = response.read().decode("utf-8", errors="replace")
+          sections = {
+              "Фильмы": "https://kino-kach.ru/load/filmy/1",
+              "Сериалы": "https://kino-kach.ru/load/serialy/37",
+              "Анимация": "https://kino-kach.ru/load/62",
+              "Телепередачи": "https://kino-kach.ru/load/137",
+          }
 
-          soup = BeautifulSoup(html, "html.parser")
-          title = soup.find("h1")
-          print("НАЗВАНИЕ:")
-          print(title.get_text(" ", strip=True) if title else "Не найдено")
-
-          poster = None
-          for selector in [
-              ('meta', {'property': 'og:image'}),
-              ('meta', {'name': 'twitter:image'})
-          ]:
-              tag = soup.find(selector[0], attrs=selector[1])
-              if tag and tag.get("content"):
-                  poster = urljoin(url, tag["content"])
-                  break
-
-          print("\nГЛАВНАЯ ОБЛОЖКА:")
-          print(poster or "Не найдена")
-
-          text = soup.get_text("\n", strip=True)
-          text = re.sub(r'\n+', '\n', text)
-
-          print("\nСЮЖЕТ ИЗ БЛОКА «О ФИЛЬМЕ»:")
-          match = re.search(
-              r'О фильме:\s*(.*?)\s*В ролях:',
-              text,
-              flags=re.I | re.S
-          )
-          if match:
-              plot = re.sub(r'\s+', ' ', match.group(1)).strip()
-              print(plot)
+          queue_path = Path("data/queue.json")
+          queue_path.parent.mkdir(parents=True, exist_ok=True)
+          if queue_path.exists():
+              try:
+                  queue = json.loads(queue_path.read_text(encoding="utf-8"))
+              except Exception:
+                  queue = []
           else:
-              print("Блок с описанием не найден")
+              queue = []
 
-          def field(pattern, label):
-              match = re.search(pattern, text, flags=re.I)
-              print(label + ":", match.group(1).strip() if match else "не найдено")
+          known = {item.get("url") for item in queue if item.get("url")}
+          found = []
 
-          print("\nДОПОЛНИТЕЛЬНЫЕ ДАННЫЕ:")
-          field(r"Год выхода:\s*(\d{4})", "Год")
-          field(r"Страна:\s*([^\n]+)", "Страна")
-          field(r"Жанр:\s*([^\n]+)", "Жанр")
-          field(r"Время:\s*([^\n]+)", "Продолжительность")
-          field(r"В ролях:\s*([^\n]+)", "Актёры")
-          field(r"Режиссёр:\s*([^\n]+)", "Режиссёр")
+          for section, page_url in sections.items():
+              print(f"Проверяю раздел: {section}")
+              request = urllib.request.Request(
+                  page_url, headers={"User-Agent": "Mozilla/5.0"}
+              )
+              try:
+                  with urllib.request.urlopen(request, timeout=30) as response:
+                      html = response.read().decode("utf-8", errors="replace")
+              except Exception as error:
+                  print(f"Не удалось открыть раздел {section}: {error}")
+                  continue
+
+              soup = BeautifulSoup(html, "html.parser")
+              for a in soup.find_all("a", href=True):
+                  raw_href = a["href"].strip()
+                  absolute = urljoin(page_url, raw_href)
+                  parts = urlsplit(absolute)
+
+                  if parts.netloc.lower() not in ("kino-kach.ru", "www.kino-kach.ru"):
+                      continue
+                  clean_url = urlunsplit((parts.scheme, parts.netloc, parts.path, "", ""))
+                  if not re.search(r"/\d+-\d+-\d+-\d+/?$", parts.path):
+                      continue
+
+                  title = re.sub(r"\s+", " ", a.get_text(" ", strip=True)).strip()
+                  if len(title) < 3 or title.lower() in ("0", "комментарии", "читать далее"):
+                      continue
+                  if clean_url in known:
+                      continue
+
+                  known.add(clean_url)
+                  found.append({
+                      "url": clean_url,
+                      "title": title,
+                      "section": section,
+                      "status": "new"
+                  })
+
+          if found:
+              queue.extend(found)
+
+          queue_path.write_text(
+              json.dumps(queue, ensure_ascii=False, indent=2) + "\n",
+              encoding="utf-8"
+          )
+
+          print(f"\nНовых карточек найдено: {len(found)}")
+          for item in found[:50]:
+              print(f"- [{item['section']}] {item['title']} — {item['url']}")
+          if len(found) > 50:
+              print(f"... и ещё {len(found) - 50}")
+          print(f"Всего карточек в очереди: {len(queue)}")
           PY
+
+      - name: Сохранить очередь новых карточек
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/queue.json
+          if git diff --cached --quiet; then
+            echo "Изменений в очереди нет."
+          else
+            git commit -m "Обновить очередь карточек кино"
+            git push
+          fi
