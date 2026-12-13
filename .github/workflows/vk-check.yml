@@ -1,0 +1,36 @@
+name: Проверка подключения VK
+
+on:
+  workflow_dispatch:
+
+jobs:
+  check-vk-token:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Проверить ключ доступа сообщества
+        env:
+          VK_GROUP_TOKEN: ${{ secrets.VK_GROUP_TOKEN }}
+        run: |
+          if [ -z "$VK_GROUP_TOKEN" ]; then
+            echo "Ошибка: секрет VK_GROUP_TOKEN не найден."
+            exit 1
+          fi
+
+          RESPONSE=$(curl -sS -G "https://api.vk.com/method/groups.getById" \
+            --data-urlencode "group_ids=kinozal_vkfilm" \
+            --data-urlencode "access_token=$VK_GROUP_TOKEN" \
+            --data-urlencode "v=5.199")
+
+          echo "$RESPONSE" | jq .
+
+          if echo "$RESPONSE" | jq -e '.error' >/dev/null; then
+            echo "VK API вернул ошибку."
+            exit 1
+          fi
+
+          if ! echo "$RESPONSE" | jq -e '.response[0].id' >/dev/null; then
+            echo "Не удалось получить данные сообщества."
+            exit 1
+          fi
+
+          echo "Успешно: ключ работает, сообщество найдено."
