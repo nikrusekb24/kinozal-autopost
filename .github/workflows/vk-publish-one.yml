@@ -63,17 +63,50 @@ jobs:
           except Exception as error:
               raise SystemExit(f"Не удалось открыть карточку: {error}")
 
+          
           soup = BeautifulSoup(html, "html.parser")
+
           description = ""
-          for selector in ('meta[property="og:description"]', 'meta[name="description"]'):
-              tag = soup.select_one(selector)
-              if tag and tag.get("content"):
-                  description = tag["content"].strip()
+
+          # Ищем полный текст раздела «О фильме» или «О сериале»
+          marker = re.compile(r"О\s+(?:фильме|сериале)\s*:", re.I)
+          for node in soup.find_all(string=marker):
+              for parent in node.parents:
+                  block_text = parent.get_text(" ", strip=True)
+
+                  if marker.search(block_text) and re.search(
+                      r"В ролях\s*:", block_text, re.I
+                  ):
+                      match = marker.search(block_text)
+                      description = block_text[match.end():]
+                      description = re.split(
+                          r"\s*(?:В ролях|Режиссёры|Режиссеры|Продюсер|Оператор)\s*:",
+                          description,
+                          maxsplit=1,
+                          flags=re.I,
+                      )[0]
+                      break
+
+              if description:
                   break
 
+          # Если полный текст не найден, используем краткое описание
+          if not description:
+              for selector in (
+                  'meta[property="og:description"]',
+                  'meta[name="description"]'
+              ):
+                  tag = soup.select_one(selector)
+                  if tag and tag.get("content"):
+                      description = tag["content"].strip()
+                      break
+
           description = re.sub(r"\s+", " ", description).strip()
-          if len(description) > 1200:
-              description = description[:1197].rsplit(" ", 1)[0] + "..."
+
+          # Ограничиваем длину, оставляя запас для заголовка и ссылки
+          if len(description) > 2500:
+              description = description[:2497].rsplit(" ", 1)[0] + "..."
+
 
           message = f"🎬 {title}\n\nРаздел: {section}"
           if description:
