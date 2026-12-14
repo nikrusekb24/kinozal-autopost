@@ -1610,5 +1610,653 @@
     "title": "Миссия: невыполнима / Mission: Impossible (1996)",
     "section": "Телепередачи",
     "status": "new"
+  },
+  {
+    "url": "https://kino-kach.ru/load/serialy/fantastika/institut_the_institute/69-1-0-9044",
+    "title": "Институт / The Institute (2025)",
+    "section": "Фильмы",
+    "status": "new"
+  },
+  {
+    "url": "https://kino-kach.ru/load/serialy/komedija/kosti_bones/68-1-0-3721",
+    "title": "Кости / Bones (2005)",
+    "section": "Фильмы",
+    "status": "new"
+  },
+  {
+    "url": "https://kino-kach.ru/load/serialy/komedija/tretij_lishnij_ted/68-1-0-11690",
+    "title": "Третий лишний / Ted (2024)",
+    "section": "Фильмы",
+    "status": "new"
+  },
+  {
+    "url": "https://kino-kach.ru/load/serialy/komedija/ehto_vsjo_agata_agatha_all_along/68-1-0-6582",
+    "title": "Это всё Агата / Agatha All Along (2024)",
+    "section": "Фильмы",
+    "status": "new"
+  },
+  {
+    "url": "https://kino-kach.ru/load/serialy/komedija/bandity_vo_vremeni_time_bandits/68-1-0-5975",
+    "title": "Бандиты во времени / Time Bandits (2024)",
+    "section": "Фильмы",
+    "status": "new"
+  },
+  {
+    "url": "https://kino-kach.ru/load/serialy/komedija/zimnjaja_vishnja/68-1-0-8841",
+    "title": "Зимняя вишня (1985)",
+    "section": "Фильмы",
+    "status": "new"
+  },
+  {
+    "url": "https://kino-kach.ru/load/animacija/zarubezhnyj_multfilm/skubi_du_tajna_restlmanii_scooby_doo_wrestlemania_mystery/105-1-0-2011",
+    "title": "Скуби-Ду! Тайна рестлмании / Scooby-Doo! WrestleMania Mystery (2014)",
+    "section": "Фильмы",
+    "status": "new"
+  },
+  {
+    "url": "https://kino-kach.ru/load/animacija/boevik/khi_mehn_i_vlasteliny_vselennoj_he_man_and_the_masters_of_the_universe/157-1-0-12615",
+    "title": "Хи-Мэн и Властелины Вселенной / He-Man and the Masters of the Universe (1983)",
+    "section": "Фильмы",
+    "status": "new"
+  },
+  {
+    "url": "https://kino-kach.ru/load/animacija/anime/kovboj_bibop_dostuchatsja_do_nebes_cowboy_bebop_knockin_on_heaven_39_s_door/111-1-0-11680",
+    "title": "Ковбой Бибоп: Достучаться до небес / Cowboy Bebop: Knockin on Heaven's Door (2001)",
+    "section": "Фильмы",
+    "status": "new"
+  },
+  {
+    "url": "https://kino-kach.ru/load/animacija/korotkometrazhnyj/cheburashka_i_krokodil_gena_remaster/134-1-0-2402",
+    "title": "Чебурашка и крокодил Гена / ремастер (1969)",
+    "section": "Фильмы",
+    "status": "new"
+  },
+  {
+    "url": "https://kino-kach.ru/load/animacija/drama/zemlja_do_nachala_vremjon_the_land_before_time/125-1-0-2510",
+    "title": "Земля до начала времён / The Land Before Time (1988)",
+    "section": "Фильмы",
+    "status": "new"
+  },
+  {
+    "url": "https://kino-kach.ru/load/animacija/korotkometrazhnyj/sekretnaja_sluzhba_santy_podarok_na_rozhdestvo_prep_landing_stocking_stuffer_operation_secret_santa/134-1-0-1151",
+    "title": "Секретная служба Санты: Подарок на Рождество / Prep & Landing Stocking Stuffer: Operation: Secret Santa (2010)",
+    "section": "Фильмы",
+    "status": "new"
+  },
+  {
+    "url": "https://kino-kach.ru/load/tv/dokumentalnyj/mir_fantastiki_bez_lica_kinoljapy_i_interesnye_fakty_face_off/138-1-0-3885",
+    "title": "Мир фантастики: Без лица: Киноляпы и интересные факты / Face/Off (2011)",
+    "section": "Фильмы",
+    "status": "new"
+  },
+  {
+    "url": "https://kino-kach.ru/load/tv/dokumentalnyj/national_geographic_tainstvennye_mumii_kitaja_china_39_s_mystery_mummies/138-1-0-862",
+    "title": "National Geographic: Таинственные мумии Китая / China's Mystery Mummies (2007)",
+    "section": "Фильмы",
+    "status": "new"
+  },
+  {
+    "url": "https://kino-kach.ru/load/tv/dokumentalnyj/mir_fantastiki_pjatyj_ehlement_kinoljapy_i_interesnye_fakty_the_fifth_element/138-1-0-1948",
+    "title": "Мир фантастики: Пятый элемент: Киноляпы и интересные факты / The Fifth Element (2006)",
+    "section": "Фильмы",
+    "status": "new"
+  },
+  {
+    "url": "https://kino-kach.ru/load/tv/dokumentalnyj/mamont_voskreshenie_iz_mertvykh_mammoth_back_from_the_dead/138-1-0-1842",
+    "title": "Мамонт: Воскрешение из мертвых / Mammoth: Back from the Dead (2013)",
+    "section": "Фильмы",
+    "status": "new"
+  },
+  {
+    "url": "https://kino-kach.ru/load/tv/dokumentalnyj/coj_kino/138-1-0-8998",
+    "title": "Цой: \"Кино\" (2012)",
+    "section": "Фильмы",
+    "status": "new"
+  },
+  {
+    "url": "https://kino-kach.ru/load/filmy/drama/vozmozhnaja_ljubov_ganeunghan_sarang/45-1-0-14051",
+    "title": "Возможная любовь / Ganeunghan sarang (2026)",
+    "section": "Фильмы",
+    "status": "new"
+  },
+  {
+    "url": "https://kino-kach.ru/load/filmy/chelovek_s_meshkom_the_man_with_the_bag/39-1-0-14292",
+    "title": "Человек с мешком / The Man with the Bag (2026)",
+    "section": "Фильмы",
+    "status": "new"
+  },
+  {
+    "url": "https://kino-kach.ru/load/filmy/fantom_ubijcy_an_sha_1932/39-1-0-11918",
+    "title": "Фантом убийцы / An sha 1932 (2025)",
+    "section": "Фильмы",
+    "status": "new"
+  },
+  {
+    "url": "https://kino-kach.ru/load/filmy/drama/recept_schastja_partir_un_jour/45-1-0-11736",
+    "title": "Рецепт счастья / Partir un jour (2025)",
+    "section": "Фильмы",
+    "status": "new"
+  },
+  {
+    "url": "https://kino-kach.ru/load/filmy/biografija/devushka_i_more_young_woman_and_the_sea/50-1-0-9964",
+    "title": "Девушка и море / Young Woman and the Sea (2024)",
+    "section": "Фильмы",
+    "status": "new"
+  },
+  {
+    "url": "https://kino-kach.ru/load/filmy/biografija/plennik_el_cautivo/50-1-0-11446",
+    "title": "Пленник / El cautivo (2025)",
+    "section": "Фильмы",
+    "status": "new"
+  },
+  {
+    "url": "https://kino-kach.ru/load/filmy/kriminal/pjos_51_chien_51/48-1-0-11209",
+    "title": "Пёс 51 / Chien 51 (2025)",
+    "section": "Фильмы",
+    "status": "new"
+  },
+  {
+    "url": "https://kino-kach.ru/load/filmy/alfa_alpha/39-1-0-13350",
+    "title": "Альфа / Alpha (2026)",
+    "section": "Фильмы",
+    "status": "new"
+  },
+  {
+    "url": "https://kino-kach.ru/load/filmy/drama/sledujushhaja_zemlja_ieojineun_ttang/45-1-0-13254",
+    "title": "Следующая земля / Ieojineun ttang (2022)",
+    "section": "Фильмы",
+    "status": "new"
+  },
+  {
+    "url": "https://kino-kach.ru/load/filmy/zorro_goluboj_klinok_zorro_the_gay_blade/39-1-0-2416",
+    "title": "Зорро, голубой клинок / Zorro, the Gay Blade (1981)",
+    "section": "Фильмы",
+    "status": "new"
+  },
+  {
+    "url": "https://kino-kach.ru/load/filmy/dzhango_2_vozvrashhenie_django_2_il_grande_ritorno/39-1-0-2367",
+    "title": "Джанго 2: Возвращение / Django 2: Il grande ritorno (1987)",
+    "section": "Фильмы",
+    "status": "new"
+  },
+  {
+    "url": "https://kino-kach.ru/load/filmy/indiana_dzhons_v_poiskakh_utrachennogo_kovchega_indiana_jones_and_the_raiders_of_the_lost_ark/39-1-0-2871",
+    "title": "Индиана Джонс: В поисках утраченного ковчега / Indiana Jones And The Raiders Of The Lost Ark (1981)",
+    "section": "Фильмы",
+    "status": "new"
+  },
+  {
+    "url": "https://kino-kach.ru/load/filmy/strazhi_galaktiki_chast_2_guardians_of_the_galaxy_vol_2/39-1-0-2944",
+    "title": "Стражи Галактики. Часть 2 / Guardians of the Galaxy Vol. 2 (2017)",
+    "section": "Фильмы",
+    "status": "new"
+  },
+  {
+    "url": "https://kino-kach.ru/load/filmy/supermen_2_superman_ii/39-1-0-459",
+    "title": "Супермен 2 / Superman II (1980)",
+    "section": "Фильмы",
+    "status": "new"
+  },
+  {
+    "url": "https://kino-kach.ru/load/filmy/korol_kikbokserov_3_poslednij_nokdaun_raw_target/39-1-0-274",
+    "title": "Король кикбоксеров 3: Последний нокдаун / Raw Target (1995)",
+    "section": "Фильмы",
+    "status": "new"
+  },
+  {
+    "url": "https://kino-kach.ru/load/filmy/poezd_v_pusan_2_poluostrov_bando/39-1-0-1548",
+    "title": "Поезд в Пусан 2: Полуостров / Bando (2020)",
+    "section": "Фильмы",
+    "status": "new"
+  },
+  {
+    "url": "https://kino-kach.ru/load/serialy/detektiv/sledopyt/80-1-0-9451",
+    "title": "Следопыт (2025)",
+    "section": "Сериалы",
+    "status": "new"
+  },
+  {
+    "url": "https://kino-kach.ru/load/serialy/komedija/superglupcy_deo_wondeopulseu/68-1-0-12449",
+    "title": "Суперглупцы / Deo wondeopulseu (2026)",
+    "section": "Сериалы",
+    "status": "new"
+  },
+  {
+    "url": "https://kino-kach.ru/load/serialy/komedija/vspylchivyj_svjashhennik_yeolhyeolsaje/68-1-0-8187",
+    "title": "Вспыльчивый священник / Yeolhyeolsaje (2019)",
+    "section": "Сериалы",
+    "status": "new"
+  },
+  {
+    "url": "https://kino-kach.ru/load/serialy/komedija/papiny_dochki_novye/68-1-0-3536",
+    "title": "Папины дочки. Новые (2023)",
+    "section": "Сериалы",
+    "status": "new"
+  },
+  {
+    "url": "https://kino-kach.ru/load/animacija/detskij/chuch_mjauch/136-1-0-9163",
+    "title": "Чуч-Мяуч (2021)",
+    "section": "Сериалы",
+    "status": "new"
+  },
+  {
+    "url": "https://kino-kach.ru/load/animacija/multserial/timon_i_pumba_timon_and_pumbaa/101-1-0-2348",
+    "title": "Тимон и Пумба / Timon and Pumbaa (1995)",
+    "section": "Сериалы",
+    "status": "new"
+  },
+  {
+    "url": "https://kino-kach.ru/load/animacija/dlja_vzroslykh/griffiny_tam_tam_na_tjomnoj_storone_family_guy_presents_something_something_something_dark_side/107-1-0-3039",
+    "title": "Гриффины: Там, там на тёмной стороне / Family Guy Presents: Something, Something, Something, Dark Side (2009)",
+    "section": "Сериалы",
+    "status": "new"
+  },
+  {
+    "url": "https://kino-kach.ru/load/animacija/anime/unesennye_prizrakami_sen_to_chihiro_no_kamikakushi/111-1-0-2007",
+    "title": "Унесенные призраками / Sen to Chihiro no kamikakushi (2001)",
+    "section": "Сериалы",
+    "status": "new"
+  },
+  {
+    "url": "https://kino-kach.ru/load/animacija/multserial/vudi_vudpeker_i_druzja_woody_woodpecker_and_his_friends/101-1-0-3568",
+    "title": "Вуди Вудпекер и друзья / Woody Woodpecker and His Friends (1982)",
+    "section": "Сериалы",
+    "status": "new"
+  },
+  {
+    "url": "https://kino-kach.ru/load/animacija/semejnyj/pinokkio_pinocchio/103-1-0-9919",
+    "title": "Пиноккио / Pinocchio (2012)",
+    "section": "Сериалы",
+    "status": "new"
+  },
+  {
+    "url": "https://kino-kach.ru/load/tv/dopolnitelnye_materialy/gravitacija_dopolnitelnye_materialy_gravity_bonuces/163-1-0-1822",
+    "title": "Гравитация: Дополнительные материалы / Gravity: Bonuces (2013)",
+    "section": "Сериалы",
+    "status": "new"
+  },
+  {
+    "url": "https://kino-kach.ru/load/tv/dopolnitelnye_materialy/transformery_mest_padshikh_dopolnitelnye_materialy_transformers_revenge_of_the_fallen_bonuces/163-1-0-2565",
+    "title": "Трансформеры: Месть Падших - Дополнительные материалы / Transformers: Revenge of the Fallen - Bonuces (2009)",
+    "section": "Сериалы",
+    "status": "new"
+  },
+  {
+    "url": "https://kino-kach.ru/load/tv/dokumentalnyj/tropik_anti_raka/138-1-0-3502",
+    "title": "Тропик Анти-Рака (2014)",
+    "section": "Сериалы",
+    "status": "new"
+  },
+  {
+    "url": "https://kino-kach.ru/load/serialy/drama/sherif_okruga_sheriff_country/73-1-0-10392",
+    "title": "Шериф округа / Sheriff Country (2025, Продолжение следует...)",
+    "section": "Сериалы",
+    "status": "new"
+  },
+  {
+    "url": "https://kino-kach.ru/load/serialy/drama/gorod_boga_borba_prodolzhaetsja_cidade_de_deus_a_luta_nao_para/73-1-0-6344",
+    "title": "Город бога: Борьба продолжается / Cidade de Deus: A Luta Não Para (2024, Продолжение следует...)",
+    "section": "Сериалы",
+    "status": "new"
+  },
+  {
+    "url": "https://kino-kach.ru/load/serialy/triller/noktjurn_nocturne/72-1-0-13960",
+    "title": "Ноктюрн / Nocturne (2026)",
+    "section": "Сериалы",
+    "status": "new"
+  },
+  {
+    "url": "https://kino-kach.ru/load/serialy/detektiv/ehlbrus/80-1-0-10151",
+    "title": "Эльбрус (2025)",
+    "section": "Сериалы",
+    "status": "new"
+  },
+  {
+    "url": "https://kino-kach.ru/load/serialy/dokumentalnyj/timberlejk_timberlake/184-1-0-14490",
+    "title": "Тимберлейк / Timberlake (2026)",
+    "section": "Сериалы",
+    "status": "new"
+  },
+  {
+    "url": "https://kino-kach.ru/load/serialy/prikljuchenija/marokkanskaja_mafija_tonnano_mocro_maffia_tonnano/71-1-0-14488",
+    "title": "Марокканская мафия: Тоннано / Mocro Maffia: Tonnano (2025, Продолжение следует...)",
+    "section": "Сериалы",
+    "status": "new"
+  },
+  {
+    "url": "https://kino-kach.ru/load/filmy/adult_swim_svjatochnoe_poleno_2_rasshirenie_adult_swim_yule_log_2_branchin_39_out/44-1-0-10898",
+    "title": "Adult Swim. Святочное полено 2: Расширение / Adult Swim Yule Log 2: Branchin' Out (2024)",
+    "section": "Сериалы",
+    "status": "new"
+  },
+  {
+    "url": "https://kino-kach.ru/load/filmy/krik_ljubimec_fanatov_scream_the_fan_favorite/44-1-0-10725",
+    "title": "Крик: Любимец фанатов / Scream: The Fan Favorite (2024)",
+    "section": "Сериалы",
+    "status": "new"
+  },
+  {
+    "url": "https://kino-kach.ru/load/filmy/golodnye_igry_i_vspykhnet_plamja_the_hunger_games_catching_fire/39-1-0-797",
+    "title": "Голодные игры: И вспыхнет пламя / The Hunger Games: Catching Fire (2013)",
+    "section": "Сериалы",
+    "status": "new"
+  },
+  {
+    "url": "https://kino-kach.ru/load/filmy/ford_protiv_ferrari_ford_v_ferrari/39-1-0-3615",
+    "title": "Ford против Ferrari / Ford v. Ferrari (2019)",
+    "section": "Сериалы",
+    "status": "new"
+  },
+  {
+    "url": "https://kino-kach.ru/load/filmy/pokhishhenie_po_amerikanski_the_fantastic_seven/39-1-0-3397",
+    "title": "Похищение по-американски / The Fantastic Seven (1979)",
+    "section": "Сериалы",
+    "status": "new"
+  },
+  {
+    "url": "https://kino-kach.ru/load/filmy/mortal_kombat_mortal_kombat/39-1-0-1699",
+    "title": "Мортал Комбат / Mortal Kombat (2021)",
+    "section": "Сериалы",
+    "status": "new"
+  },
+  {
+    "url": "https://kino-kach.ru/load/filmy/dzhango_django/39-1-0-2366",
+    "title": "Джанго / Django (1966)",
+    "section": "Сериалы",
+    "status": "new"
+  },
+  {
+    "url": "https://kino-kach.ru/load/filmy/poslednij_najomnik_in_the_land_of_saints_and_sinners/39-1-0-4227",
+    "title": "Последний наёмник / In the Land of Saints and Sinners (2023)",
+    "section": "Сериалы",
+    "status": "new"
+  },
+  {
+    "url": "https://kino-kach.ru/load/filmy/bluzhdajushhaja_zemlja_2_liu_lang_di_qiu_2/39-1-0-2576",
+    "title": "Блуждающая Земля 2 / Liu lang di qiu 2 (2023)",
+    "section": "Сериалы",
+    "status": "new"
+  },
+  {
+    "url": "https://kino-kach.ru/load/serialy/kriminal/tajny_sledstvija/76-1-0-2317",
+    "title": "Тайны следствия (2000)",
+    "section": "Анимация",
+    "status": "new"
+  },
+  {
+    "url": "https://kino-kach.ru/load/serialy/fantastika/smertelnaja_bitva_zavoevanie_mortal_kombat_conquest/69-1-0-1704",
+    "title": "Смертельная Битва: Завоевание / Mortal Kombat: Conquest (1999)",
+    "section": "Анимация",
+    "status": "new"
+  },
+  {
+    "url": "https://kino-kach.ru/load/serialy/komedija/kilovattino/68-1-0-8291",
+    "title": "Киловаттино (2025)",
+    "section": "Анимация",
+    "status": "new"
+  },
+  {
+    "url": "https://kino-kach.ru/load/serialy/komedija/prizraki_ghosts/68-1-0-1633",
+    "title": "Призраки / Ghosts (2021)",
+    "section": "Анимация",
+    "status": "new"
+  },
+  {
+    "url": "https://kino-kach.ru/load/serialy/komedija/trjoshka/68-1-0-11342",
+    "title": "Трёшка (2026)",
+    "section": "Анимация",
+    "status": "new"
+  },
+  {
+    "url": "https://kino-kach.ru/load/animacija/anime/dni_sakamoto_sakamoto_days/111-1-0-7961",
+    "title": "Дни Сакамото / Sakamoto Days (2025)",
+    "section": "Анимация",
+    "status": "new"
+  },
+  {
+    "url": "https://kino-kach.ru/load/animacija/komedija/mumijoshki_momias/102-1-0-2864",
+    "title": "Мумиёшки / Momias (2023)",
+    "section": "Анимация",
+    "status": "new"
+  },
+  {
+    "url": "https://kino-kach.ru/load/animacija/anime/kakoj_sejchas_tamon_tamon_kun_ima_docchi/111-1-0-11640",
+    "title": "Какой сейчас Тамон?! / Tamon-kun Ima Docchi!? (2026)",
+    "section": "Анимация",
+    "status": "new"
+  },
+  {
+    "url": "https://kino-kach.ru/load/tv/dopolnitelnye_materialy/medvedi_dopolnitelnye_materialy_disneynature_bears_bonuces/163-1-0-7933",
+    "title": "Медведи: дополнительные материалы / DisneyNature: Bears: Bonuces (2014)",
+    "section": "Анимация",
+    "status": "new"
+  },
+  {
+    "url": "https://kino-kach.ru/load/tv/dopolnitelnye_materialy/kingsman_sekretnaja_sluzhba_dopolnitelnye_materialy_kingsman_the_secret_service_bonuces/163-1-0-2968",
+    "title": "Kingsman: Секретная Служба: Дополнительные материалы / Kingsman: The Secret Service: Bonuces (2014)",
+    "section": "Анимация",
+    "status": "new"
+  },
+  {
+    "url": "https://kino-kach.ru/load/animacija/anime/pererodivshajasja_velikaja_svjataja_skryvaet_chto_ona_svjataja_tensei_shita_daiseijo_wa_seijo_de_aru_koto_o_hitakakusu_a_tale_of_the_secret_saint/111-1-0-13975",
+    "title": "Переродившаяся великая святая скрывает, что она святая / Tensei Shita Daiseijo wa, Seijo de Aru Koto o Hitakakusu (A Tale of the Secret Saint) (2026)",
+    "section": "Анимация",
+    "status": "new"
+  },
+  {
+    "url": "https://kino-kach.ru/load/animacija/zarubezhnyj_multfilm/behtmen_padenie_rycarja_chast_vtoraja_batman_knightfall_part_2_knightquest/105-1-0-14504",
+    "title": "Бэтмен: Падение рыцаря. Часть вторая / Batman: Knightfall - Part 2: Knightquest (2026)",
+    "section": "Анимация",
+    "status": "new"
+  },
+  {
+    "url": "https://kino-kach.ru/load/animacija/anime/tabakoshka_yani_neko_chainsmoker_cat/111-1-0-14503",
+    "title": "Табакошка / Yani Neko (Chainsmoker Cat) (2026)",
+    "section": "Анимация",
+    "status": "new"
+  },
+  {
+    "url": "https://kino-kach.ru/load/animacija/boevik/garfild_garfield/157-1-0-14489",
+    "title": "Гарфилд / Garfield (2026)",
+    "section": "Анимация",
+    "status": "new"
+  },
+  {
+    "url": "https://kino-kach.ru/load/filmy/triller/chrevo_utroba_womb/40-1-0-11128",
+    "title": "Чрево (Утроба) / Womb (2025)",
+    "section": "Анимация",
+    "status": "new"
+  },
+  {
+    "url": "https://kino-kach.ru/load/filmy/detektiv/aktjor_the_actor/51-1-0-8197",
+    "title": "Актёр / The Actor (2025)",
+    "section": "Анимация",
+    "status": "new"
+  },
+  {
+    "url": "https://kino-kach.ru/load/filmy/pjat_zolotykh_kolec_five_gold_rings/44-1-0-10921",
+    "title": "Пять золотых колец / Five Gold Rings (2024)",
+    "section": "Анимация",
+    "status": "new"
+  },
+  {
+    "url": "https://kino-kach.ru/load/filmy/zapretnyj_gorod_la_citta_proibita/39-1-0-8931",
+    "title": "Запретный город / La città proibita (2025)",
+    "section": "Анимация",
+    "status": "new"
+  },
+  {
+    "url": "https://kino-kach.ru/load/filmy/melodrama/vozvrashhenie_v_ofis_return_to_office/46-1-0-11373",
+    "title": "Возвращение в офис / Return to Office (2025)",
+    "section": "Анимация",
+    "status": "new"
+  },
+  {
+    "url": "https://kino-kach.ru/load/filmy/snegouborshhik_cold_pursuit/39-1-0-1100",
+    "title": "Снегоуборщик / Cold Pursuit (2019)",
+    "section": "Анимация",
+    "status": "new"
+  },
+  {
+    "url": "https://kino-kach.ru/load/filmy/kartochnyj_domik_house_of_cards/39-1-0-2625",
+    "title": "Карточный домик / House of Cards (2013)",
+    "section": "Анимация",
+    "status": "new"
+  },
+  {
+    "url": "https://kino-kach.ru/load/filmy/obitel_zla_3_resident_evil_extinction/39-1-0-4562",
+    "title": "Обитель зла 3 / Resident Evil: Extinction (2007)",
+    "section": "Анимация",
+    "status": "new"
+  },
+  {
+    "url": "https://kino-kach.ru/load/filmy/bashnja_smerti_si_wang_ta/39-1-0-1767",
+    "title": "Башня смерти / Si wang ta (1981)",
+    "section": "Анимация",
+    "status": "new"
+  },
+  {
+    "url": "https://kino-kach.ru/load/filmy/deva_i_drakon_damsel/39-1-0-4865",
+    "title": "Дева и дракон / Damsel (2024)",
+    "section": "Анимация",
+    "status": "new"
+  },
+  {
+    "url": "https://kino-kach.ru/load/filmy/poslednij_iz_dostojnejshikh_the_last_of_the_finest/39-1-0-2074",
+    "title": "Последний из достойнейших / The Last of the Finest (1990)",
+    "section": "Анимация",
+    "status": "new"
+  },
+  {
+    "url": "https://kino-kach.ru/load/filmy/transformery_transformers/39-1-0-2117",
+    "title": "Трансформеры / Transformers (2007)",
+    "section": "Анимация",
+    "status": "new"
+  },
+  {
+    "url": "https://kino-kach.ru/load/serialy/drama/shetland_shetland/73-1-0-10370",
+    "title": "Шетланд / Shetland (2013)",
+    "section": "Телепередачи",
+    "status": "new"
+  },
+  {
+    "url": "https://kino-kach.ru/load/serialy/komedija/samyj_luchshij_boss_il_capo_perfetto/68-1-0-14285",
+    "title": "Самый лучший босс / Il Capo Perfetto (2026)",
+    "section": "Телепередачи",
+    "status": "new"
+  },
+  {
+    "url": "https://kino-kach.ru/load/serialy/drama/dekabrskie_vetra_en_diciembre_llegaban_las_brisas/73-1-0-14325",
+    "title": "Декабрьские ветра / En diciembre llegaban las brisas (2026)",
+    "section": "Телепередачи",
+    "status": "new"
+  },
+  {
+    "url": "https://kino-kach.ru/load/serialy/drama/eshhjo_17_daha_on_yedi/73-1-0-12575",
+    "title": "Ещё 17 / Daha on Yedi (2026)",
+    "section": "Телепередачи",
+    "status": "new"
+  },
+  {
+    "url": "https://kino-kach.ru/load/serialy/komedija/ne_s_pervoj_popytki_trying/68-1-0-5336",
+    "title": "Не с первой попытки / Trying (2020)",
+    "section": "Телепередачи",
+    "status": "new"
+  },
+  {
+    "url": "https://kino-kach.ru/load/serialy/komedija/katja_na_avtomate/68-1-0-5593",
+    "title": "Катя на автомате (2021)",
+    "section": "Телепередачи",
+    "status": "new"
+  },
+  {
+    "url": "https://kino-kach.ru/load/animacija/boevik/pokemon_pokemon/157-1-0-7743",
+    "title": "Покемон / Pokemon (2023)",
+    "section": "Телепередачи",
+    "status": "new"
+  },
+  {
+    "url": "https://kino-kach.ru/load/animacija/detskij/istorija_igrushek_gavajskie_kanikuly_toy_story_hawaiian_vacation/136-1-0-2657",
+    "title": "История Игрушек: Гавайские каникулы / Toy Story: Hawaiian Vacation (2011)",
+    "section": "Телепередачи",
+    "status": "new"
+  },
+  {
+    "url": "https://kino-kach.ru/load/tv/dokumentalnyj/mir_fantastiki_istorija_igrushek_1_2_kinoljapy_i_interesnye_fakty_toy_story_1_2/138-1-0-777",
+    "title": "Мир фантастики: История игрушек 1-2: Киноляпы и интересные факты / Toy Story 1-2 (2010)",
+    "section": "Телепередачи",
+    "status": "new"
+  },
+  {
+    "url": "https://kino-kach.ru/load/tv/dokumentalnyj/top_gir_top_gear/138-1-0-1040",
+    "title": "Топ Гир / Top Gear (2002)",
+    "section": "Телепередачи",
+    "status": "new"
+  },
+  {
+    "url": "https://kino-kach.ru/load/tv/dokumentalnyj/chernobylskoe_serdce_chernobyl_heart/138-1-0-12218",
+    "title": "Чернобыльское сердце / Chernobyl Heart (2003)",
+    "section": "Телепередачи",
+    "status": "new"
+  },
+  {
+    "url": "https://kino-kach.ru/load/filmy/uzhasy/tri_djavolskikh_ostrova_samakdo/49-1-0-13253",
+    "title": "Три дьявольских острова / Samakdo (2026)",
+    "section": "Телепередачи",
+    "status": "new"
+  },
+  {
+    "url": "https://kino-kach.ru/load/filmy/odna_doma_velikolepnaja_pjaterka/44-1-0-7454",
+    "title": "Одна дома: Великолепная пятерка (2024)",
+    "section": "Телепередачи",
+    "status": "new"
+  },
+  {
+    "url": "https://kino-kach.ru/load/filmy/melodrama/korona_dlja_korolja_a_royal_setting/46-1-0-12128",
+    "title": "Корона для короля / A Royal Setting (2026)",
+    "section": "Телепередачи",
+    "status": "new"
+  },
+  {
+    "url": "https://kino-kach.ru/load/filmy/v_poterjannykh_zemljakh_in_the_lost_lands/39-1-0-7878",
+    "title": "В потерянных землях / In the Lost Lands (2025)",
+    "section": "Телепередачи",
+    "status": "new"
+  },
+  {
+    "url": "https://kino-kach.ru/load/filmy/sonik_v_kino_2_sonic_the_hedgehog_2/39-1-0-1248",
+    "title": "Соник в кино 2 / Sonic the Hedgehog 2 (2022)",
+    "section": "Телепередачи",
+    "status": "new"
+  },
+  {
+    "url": "https://kino-kach.ru/load/filmy/shrapnel_shrapnel/39-1-0-4003",
+    "title": "Шрапнель / Shrapnel (2023)",
+    "section": "Телепередачи",
+    "status": "new"
+  },
+  {
+    "url": "https://kino-kach.ru/load/filmy/telefonnaja_budka_knock_out/39-1-0-608",
+    "title": "Телефонная будка / Knock Out (2010)",
+    "section": "Телепередачи",
+    "status": "new"
+  },
+  {
+    "url": "https://kino-kach.ru/load/filmy/svolochi/39-1-0-3658",
+    "title": "Сволочи (2006)",
+    "section": "Телепередачи",
+    "status": "new"
+  },
+  {
+    "url": "https://kino-kach.ru/load/filmy/kostolom_ruthless/39-1-0-4397",
+    "title": "Костолом / Ruthless (2023)",
+    "section": "Телепередачи",
+    "status": "new"
+  },
+  {
+    "url": "https://kino-kach.ru/load/filmy/violet_i_dejzi_violet_daisy/39-1-0-368",
+    "title": "Виолет и Дейзи / Violet & Daisy (2013)",
+    "section": "Телепередачи",
+    "status": "new"
   }
 ]
