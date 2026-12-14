@@ -67,18 +67,18 @@ jobs:
 
           description = ""
 
-          marker = re.compile(r"О\\s+(?:фильме|сериале)\\s*:", re.I)
+          marker = re.compile(r"О\s+(?:фильме|сериале)\s*:", re.I)
           for node in soup.find_all(string=marker):
               for parent in node.parents:
                   block_text = parent.get_text(" ", strip=True)
 
                   if marker.search(block_text) and re.search(
-                      r"В ролях\\s*:", block_text, re.I
+                      r"В ролях\s*:", block_text, re.I
                   ):
                       match = marker.search(block_text)
                       description = block_text[match.end():]
                       description = re.split(
-                          r"\\s*(?:В ролях|Режиссёры|Режиссеры|Продюсер|Оператор)\\s*:",
+                          r"\s*(?:В ролях|Режиссёры|Режиссеры|Продюсер|Оператор)\s*:",
                           description,
                           maxsplit=1,
                           flags=re.I,
@@ -98,14 +98,14 @@ jobs:
                       description = tag["content"].strip()
                       break
 
-          description = re.sub(r"\\s+", " ", description).strip()
+          description = re.sub(r"\s+", " ", description).strip()
 
           if len(description) > 2500:
               description = description[:2497].rsplit(" ", 1)[0] + "..."
 
-          message = f"🎬 {title}\\n\\nРаздел: {section}"
+          message = f"🎬 {title}\n\nРаздел: {section}"
           if description:
-              message += f"\\n\\n{description}"
+              message += f"\n\n{description}"
 
           # Передаём страницу как отдельное вложение.
           # VK может создать карточку ссылки с изображением og:image,
@@ -138,7 +138,7 @@ jobs:
           item["vk_post_id"] = post_id
           item["posted_at"] = datetime.now(timezone.utc).isoformat()
           queue_path.write_text(
-              json.dumps(queue, ensure_ascii=False, indent=2) + "\\n",
+              json.dumps(queue, ensure_ascii=False, indent=2) + "\n",
               encoding="utf-8",
           )
 
