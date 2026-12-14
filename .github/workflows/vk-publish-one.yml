@@ -65,6 +65,36 @@ jobs:
 
           soup = BeautifulSoup(html, "html.parser")
 
+          # Ищем прямую ссылку на постер для предпросмотра VK.
+          image_url = ""
+          for selector, attribute in (
+              ('meta[property="og:image"]', "content"),
+              ('meta[name="twitter:image"]', "content"),
+              ('meta[property="twitter:image"]', "content"),
+          ):
+              tag = soup.select_one(selector)
+              if tag and tag.get(attribute):
+                  candidate = urllib.parse.urljoin(url, tag[attribute].strip())
+                  if urllib.parse.urlparse(candidate).scheme in ("http", "https"):
+                      image_url = candidate
+                      break
+
+          if not image_url:
+              for tag in soup.find_all("img"):
+                  candidate_src = tag.get("data-src") or tag.get("src")
+                  if not candidate_src and tag.get("srcset"):
+                      candidate_src = tag["srcset"].split(",")[0].strip().split(" ")[0]
+                  if candidate_src:
+                      candidate = urllib.parse.urljoin(url, candidate_src.strip())
+                      if urllib.parse.urlparse(candidate).scheme in ("http", "https"):
+                          image_url = candidate
+                          break
+
+          if image_url:
+              print(f"Найден постер: {image_url}")
+          else:
+              print("Постер не найден. Использую ссылку на страницу.")
+
           description = ""
 
           marker = re.compile(r"О\s+(?:фильме|сериале)\s*:", re.I)
@@ -107,14 +137,14 @@ jobs:
           if description:
               message += f"\n\n{description}"
 
-          # Передаём страницу как отдельное вложение.
-          # VK может создать карточку ссылки с изображением og:image,
-          # если сайт отдаёт его в открытых метаданных.
+          # Передаём прямую ссылку на постер: VK формирует сниппет изображения.
+          # Если постер не найден, сохраняем прежнее поведение со ссылкой на страницу.
+          attachment_url = image_url or url
           params = urllib.parse.urlencode({
               "owner_id": "-244005464",
               "from_group": "1",
               "message": message,
-              "attachments": url,
+              "attachments": attachment_url,
               "access_token": token,
               "v": "5.199",
           }).encode("utf-8")
@@ -145,7 +175,7 @@ jobs:
           print("Успешно опубликовано!")
           print(f"Название: {title}")
           print(f"Ссылка: https://vk.com/wall-244005464_{post_id}")
-          print("Страница добавлена как вложение ссылки.")
+          print("Постер добавлен как сниппет ссылки." if image_url else "Страница добавлена как вложение ссылки.")
           print("Карточка отмечена как опубликованная.")
           PY
 
