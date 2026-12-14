@@ -63,24 +63,22 @@ jobs:
           except Exception as error:
               raise SystemExit(f"Не удалось открыть карточку: {error}")
 
-          
           soup = BeautifulSoup(html, "html.parser")
 
           description = ""
 
-          # Ищем полный текст раздела «О фильме» или «О сериале»
-          marker = re.compile(r"О\s+(?:фильме|сериале)\s*:", re.I)
+          marker = re.compile(r"О\\s+(?:фильме|сериале)\\s*:", re.I)
           for node in soup.find_all(string=marker):
               for parent in node.parents:
                   block_text = parent.get_text(" ", strip=True)
 
                   if marker.search(block_text) and re.search(
-                      r"В ролях\s*:", block_text, re.I
+                      r"В ролях\\s*:", block_text, re.I
                   ):
                       match = marker.search(block_text)
                       description = block_text[match.end():]
                       description = re.split(
-                          r"\s*(?:В ролях|Режиссёры|Режиссеры|Продюсер|Оператор)\s*:",
+                          r"\\s*(?:В ролях|Режиссёры|Режиссеры|Продюсер|Оператор)\\s*:",
                           description,
                           maxsplit=1,
                           flags=re.I,
@@ -90,7 +88,6 @@ jobs:
               if description:
                   break
 
-          # Если полный текст не найден, используем краткое описание
           if not description:
               for selector in (
                   'meta[property="og:description"]',
@@ -101,22 +98,23 @@ jobs:
                       description = tag["content"].strip()
                       break
 
-          description = re.sub(r"\s+", " ", description).strip()
+          description = re.sub(r"\\s+", " ", description).strip()
 
-          # Ограничиваем длину, оставляя запас для заголовка и ссылки
           if len(description) > 2500:
               description = description[:2497].rsplit(" ", 1)[0] + "..."
 
-
-          message = f"🎬 {title}\n\nРаздел: {section}"
+          message = f"🎬 {title}\\n\\nРаздел: {section}"
           if description:
-              message += f"\n\n{description}"
-          message += f"\n\nПодробнее: {url}"
+              message += f"\\n\\n{description}"
 
+          # Передаём страницу как отдельное вложение.
+          # VK может создать карточку ссылки с изображением og:image,
+          # если сайт отдаёт его в открытых метаданных.
           params = urllib.parse.urlencode({
               "owner_id": "-244005464",
               "from_group": "1",
               "message": message,
+              "attachments": url,
               "access_token": token,
               "v": "5.199",
           }).encode("utf-8")
@@ -140,13 +138,14 @@ jobs:
           item["vk_post_id"] = post_id
           item["posted_at"] = datetime.now(timezone.utc).isoformat()
           queue_path.write_text(
-              json.dumps(queue, ensure_ascii=False, indent=2) + "\n",
+              json.dumps(queue, ensure_ascii=False, indent=2) + "\\n",
               encoding="utf-8",
           )
 
           print("Успешно опубликовано!")
           print(f"Название: {title}")
           print(f"Ссылка: https://vk.com/wall-244005464_{post_id}")
+          print("Страница добавлена как вложение ссылки.")
           print("Карточка отмечена как опубликованная.")
           PY
 
